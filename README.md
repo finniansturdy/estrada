@@ -8,6 +8,11 @@ An all-capitals display typeface drawn from a Portuguese tiled road sign. *Estra
 |---|---|---|---|
 | Weight | `wght` | 300 (Light) to 700 (Bold) | 400 |
 | Crossbar | `XBAR` | -100 (low) to +100 (high) | 0 |
+| Width | `wdth` | 75 (narrow) to 125 (wide) | 100 |
+
+Width only changes E, F, H and `?`, plus the glyphs built on them (accented E, the narrow E, `¿` and the combined marks). Everything else stays the same. Æ and Œ have their own outlines so they don't follow E; apply E edits to them by hand.
+
+The source has 27 masters (3 weights × 3 crossbar positions × 3 widths) and they must stay compatible. The Light, Regular and Bold OTFs are at width 100.
 
 ## OpenType features
 
