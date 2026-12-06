@@ -22,9 +22,12 @@ The source has 27 masters (3 weights × 3 crossbar positions × 3 widths) and th
 |---|---|
 | `ss01`, `tnum` | Tabular figures |
 | `ss02` | 1 with a flag |
-| `ss03` | Pointed double-V W |
 | `ss04` | Small figures after a comma or point, as in `268,4K.` |
-| `ss06` | $ with bars running through the S |
+| `ss06` | Round S built from the 8 |
+| `ss07` | Round G built from the 5 |
+| `ss08` | Original N with the full diagonal |
+| `calt` (on by default) | Colon centred on the caps when it sits next to a letter or figure, as in `12:30` and `NOTE:` |
+| `calt` (typed arrows) | `->` `-->` `<-` `<--` `<->` `=>` `<=>` become arrows, only when written between spaces |
 | `ss05` | Narrower letters for repeats within a word (A E L M N O R S T) |
 
 ## Files
