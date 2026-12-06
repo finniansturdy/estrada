@@ -24,6 +24,7 @@ The source has 27 masters (3 weights × 3 crossbar positions × 3 widths) and th
 | `ss02` | 1 with a flag |
 | `ss03` | Pointed double-V W |
 | `ss04` | Small figures after a comma or point, as in `268,4K.` |
+| `ss06` | $ with bars running through the S |
 | `ss05` | Narrower letters for repeats within a word (A E L M N O R S T) |
 
 ## Files
