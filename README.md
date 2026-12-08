@@ -20,15 +20,15 @@ The source has 27 masters (3 weights × 3 crossbar positions × 3 widths) and th
 
 | Tag | What it does |
 |---|---|
-| `ss01`, `tnum` | Tabular figures |
-| `ss02` | 1 with a flag |
-| `ss04` | Small figures after a comma or point, as in `268,4K.` |
-| `ss06` | Round S built from the 8 |
-| `ss07` | Round G built from the 5 |
-| `ss08` | Original N with the full diagonal |
+| `ss01` | Round S built from the 8 |
+| `ss02` | Round G built from the 5 |
+| `ss03` | Original N with the full diagonal |
+| `ss04` | Narrower letters for repeats within a word (A E L M N O R S T) |
+| `ss05` | 1 with a flag |
+| `ss06` | Small figures after a comma or point, as in `268,4K.` |
+| `tnum` | Tabular figures |
 | `calt` (on by default) | Colon centred on the caps when it sits next to a letter or figure, as in `12:30` and `NOTE:` |
 | `calt` (typed arrows) | `->` `-->` `<-` `<--` `<->` `=>` `<=>` become arrows, only when written between spaces |
-| `ss05` | Narrower letters for repeats within a word (A E L M N O R S T) |
 
 ## Files
 
