@@ -12,23 +12,33 @@ An all-capitals display typeface drawn from a Portuguese tiled road sign. *Estra
 
 Crossbar also moves the bar or waist of the figures 3, 4 and 8, including their small versions.
 
-Width only changes E, F, H and `?`, plus the glyphs built on them (accented E, the narrow E, `¿` and the combined marks). Everything else stays the same. Æ and Œ have their own outlines so they don't follow E; apply E edits to them by hand.
+Width only changes the straight-sided capitals E F H K L N T Z (with their alternates, narrow forms, accented E and the ETX ligature), plus `?` `¿` `‽` and the arrows. Round letters (B D G J P R U) stay the same width at every setting. Æ and Œ have their own outlines so they don't follow E; apply E edits to them by hand.
 
 The source has 27 masters (3 weights × 3 crossbar positions × 3 widths) and they must stay compatible. The Light, Regular and Bold OTFs are at width 100.
 
 ## OpenType features
 
-| Tag | What it does |
-|---|---|
-| `ss01` | Round S built from the 8 |
-| `ss02` | Round G built from the 5 |
-| `ss03` | Original N with the full diagonal |
-| `ss04` | Narrower letters for repeats within a word (A E L M N O R S T) |
-| `ss05` | 1 with a flag |
-| `ss06` | Small figures after a comma or point, as in `268,4K.` |
-| `tnum` | Tabular figures |
-| `calt` (on by default) | Colon centred on the caps when it sits next to a letter or figure, as in `12:30` and `NOTE:` |
-| `calt` (typed arrows) | `->` `-->` `<-` `<--` `<->` `=>` `<=>` become arrows, only when written between spaces |
+| Tag | Name | What it does |
+|---|---|---|
+| `ss01` | Round S | S built from the 8 |
+| `ss02` | Squished G | G built from the 5 |
+| `ss03` | Diagonal N | N with the full diagonal |
+| `ss09` | Diagonal M | M with diagonal strokes |
+| `ss10` | Diagonal W | W with diagonal strokes |
+| `ss11` | Diagonal N, M and W | All three diagonals at once |
+| `ss04` | Narrow repeats | Narrower letters for repeats within a word (A E L M N O R S T) |
+| `ss07` | Long-footed E | E with a longer bottom arm |
+| `ss05` | Flagged 1 | 1 with a flag |
+| `ss06` | Small decimals | Small figures after a comma or point, as in `268,4K.` |
+| `tnum` | Tabular figures | Equal-width figures |
+| `ss08` | Straight arrows | Straight arrows in place of the default squiggle ones |
+| `calt` | Squiggle arrows | `~>` `<~` `<~>` become squiggle arrows |
+| `calt` | Typed straight arrows | `->` `<-` `<->` become straight arrows |
+| `calt` | Diagonal arrows | `/>` `\>` `</` `<\` become ↗ ↘ ↙ ↖ |
+| `calt` | Centred colon | Colon centred on the caps next to a letter or figure, as in `12:30` |
+| `liga` | ETX ligature | ETX joins into one sign |
+
+`calt`, `liga` and `kern` are on by default.
 
 ## Files
 
@@ -50,4 +60,4 @@ Avoid editing the source on two branches or machines at once, as merge conflicts
 
 ## Licence
 
-No licence has been chosen yet.
+Estrada is licensed under the [SIL Open Font License 1.1](OFL.txt). You can use, modify and redistribute it freely, including commercially, but you can't sell the font files on their own.
