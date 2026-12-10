@@ -25,33 +25,48 @@ date = "2026-11-30 21:22:05 +0000";
 featurePrefixes = (
 {
 code = "lookup Lig_rightlong {
-  sub hyphen hyphen greater by rightArrow;
+  sub hyphen hyphen greater by rightArrow.alt;
 } Lig_rightlong;
 lookup Lig_leftlong {
-  sub less hyphen hyphen by leftArrow;
+  sub less hyphen hyphen by leftArrow.alt;
 } Lig_leftlong;
 lookup Lig_twoway {
-  sub less hyphen greater by arrowleftright;
+  sub less hyphen greater by arrowleftright.alt;
 } Lig_twoway;
 lookup Lig_twowaydbl {
   sub less equal greater by arrowdblleftright;
 } Lig_twowaydbl;
 lookup Lig_right {
-  sub hyphen greater by rightArrow;
+  sub hyphen greater by rightArrow.alt;
 } Lig_right;
 lookup Lig_dblright {
   sub equal greater by rightDoubleArrow;
 } Lig_dblright;
 lookup Lig_left {
-  sub less hyphen by leftArrow;
+  sub less hyphen by leftArrow.alt;
 } Lig_left;
+lookup Lig_squigrightlong {
+  sub asciitilde asciitilde greater by rightArrow;
+} Lig_squigrightlong;
+lookup Lig_squigleftlong {
+  sub less asciitilde asciitilde by leftArrow;
+} Lig_squigleftlong;
+lookup Lig_squigtwoway {
+  sub less asciitilde greater by arrowleftright;
+} Lig_squigtwoway;
+lookup Lig_squigright {
+  sub asciitilde greater by rightArrow;
+} Lig_squigright;
+lookup Lig_squigleft {
+  sub less asciitilde by leftArrow;
+} Lig_squigleft;
 ";
 name = Arrows;
 },
 );
 features = (
 {
-code = "featureNames { name \"Narrow repeated letters\"; };
+code = "featureNames { name \"Narrow repeats\"; };
 lookup Narrow_A {
   @Not_A = [B C D E F G H I J K L M N O P Q R S T U V W X Y Z E.narrow L.narrow M.narrow N.narrow O.narrow R.narrow S.narrow T.narrow AE Aacute Acircumflex Adieresis Agrave Aring Atilde Ccaron Ccedilla Dcaron Eacute Ecaron Ecircumflex Edieresis Egrave Iacute Icircumflex Idieresis Igrave Lcaron Ntilde OE Oacute Obreve Ocircumflex Odieresis Ograve Ohungarumlaut Oslash Otilde Racute Rcaron Rdotaccent Scaron Scommaaccent Tcaron Uacute Ucircumflex Udieresis Ugrave Yacute Ycircumflex Ydieresis Zcaron Zdotaccent];
   sub A A' by A.narrow;
@@ -123,7 +138,7 @@ sub S by S.alt;";
 tag = ss01;
 },
 {
-code = "featureNames { name \"Square G\"; };
+code = "featureNames { name \"Round G\"; };
 sub G by G.alt;
 ";
 tag = ss02;
@@ -153,7 +168,7 @@ sub nine by nine.tf;";
 tag = tnum;
 },
 {
-code = "featureNames { name \"Small figures after a comma or point\"; };
+code = "featureNames { name \"Small decimals\"; };
 lookup SmallDecimals {
   @Big = [zero one two three four five six seven eight nine];
   @BigTab = [zero.tf one.tf two.tf three.tf four.tf five.tf six.tf seven.tf eight.tf nine.tf];
@@ -175,6 +190,11 @@ lookup ColonCase {
   sub colon' space @LN by colon.case;
 } ColonCase;
 lookup TypedArrows {
+  sub space asciitilde' lookup Lig_squigrightlong asciitilde' greater' space;
+  sub space less' lookup Lig_squigleftlong asciitilde' asciitilde' space;
+  sub space less' lookup Lig_squigtwoway asciitilde' greater' space;
+  sub space asciitilde' lookup Lig_squigright greater' space;
+  sub space less' lookup Lig_squigleft asciitilde' space;
   sub space hyphen' lookup Lig_rightlong hyphen' greater' space;
   sub space less' lookup Lig_leftlong hyphen' hyphen' space;
   sub space less' lookup Lig_twoway hyphen' greater' space;
