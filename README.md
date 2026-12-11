@@ -7,7 +7,7 @@ An all-capitals display typeface drawn from a Portuguese tiled road sign. *Estra
 | Axis | Tag | Range | Default |
 |---|---|---|---|
 | Weight | `wght` | 300 (Light) to 700 (Bold) | 400 |
-| Crossbar | `XBAR` | -100 (low) to +100 (high) | 0 |
+| Crossbar | `CRSB` | -100 (low) to +100 (high) | 0 |
 | Width | `wdth` | 75 (narrow) to 125 (wide) | 100 |
 
 Crossbar also moves the bar or waist of the figures 3, 4 and 8, including their small versions.
