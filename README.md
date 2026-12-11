@@ -37,8 +37,9 @@ The source has 27 masters (3 weights × 3 crossbar positions × 3 widths) and th
 | `calt` | Diagonal arrows | `/>` `\>` `</` `<\` become ↗ ↘ ↙ ↖ |
 | `calt` | Centred colon | Colon centred on the caps next to a letter or figure, as in `12:30` |
 | `liga` | ETX ligature | ETX joins into one sign |
+| `locl` | Turkish i | In Turkish, Azerbaijani and Crimean Tatar text, i becomes İ |
 
-`calt`, `liga` and `kern` are on by default.
+`calt`, `liga`, `locl`, `kern` and `mark` are on by default. Accents are placed with anchors, so text typed with combining accents positions them correctly too.
 
 ## Files
 
