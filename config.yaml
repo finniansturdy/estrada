@@ -1,0 +1,16 @@
+# gftools-builder configuration. Needs a glyphsLib that can read Glyphs 4 files
+# (the current release, 6.17, cannot yet). Until then export from Glyphs and run
+# scripts/postprocess_vf.py instead.
+sources:
+  - Estrada.glyphs
+axisOrder:
+  - wght
+  - CRSB
+  - wdth
+familyName: Estrada
+buildOTF: false
+buildWebfont: false
+buildStatic: false
+flattenComponents: true
+removeOutlineOverlaps: true
+autohintTTF: false

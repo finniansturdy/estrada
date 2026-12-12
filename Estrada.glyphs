@@ -282958,7 +282958,7 @@ key = copyrights;
 values = (
 {
 language = dflt;
-value = "Copyright 2026 The Estrada Project Authors (https://github.com/finniansturdy/estrada-specimen)";
+value = "Copyright 2026 The Estrada Project Authors (https://estrada.finniansturdy.com)";
 },
 );
 },
@@ -282983,6 +282983,23 @@ value = "This Font Software is licensed under the SIL Open Font License, Version
 {
 key = licenseURL;
 value = "https://openfontlicense.org";
+},
+{
+key = designers;
+values = (
+{
+language = dflt;
+value = "Finnian Sturdy";
+},
+);
+},
+{
+key = designerURL;
+value = "https://estrada.finniansturdy.com";
+},
+{
+key = manufacturerURL;
+value = "https://estrada.finniansturdy.com";
 },
 );
 unitsPerEm = 1000;

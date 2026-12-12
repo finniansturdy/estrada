@@ -1,0 +1,39 @@
+name: "Estrada"
+designer: "Finnian Sturdy"
+license: "OFL"
+category: "DISPLAY"
+date_added: "2026-12-12"
+fonts {
+  name: "Estrada"
+  style: "normal"
+  weight: 400
+  filename: "Estrada[CRSB,wdth,wght].ttf"
+  post_script_name: "Estrada-Regular"
+  full_name: "Estrada Regular"
+  copyright: "Copyright 2026 The Estrada Project Authors (https://estrada.finniansturdy.com)"
+}
+subsets: "latin"
+subsets: "latin-ext"
+subsets: "menu"
+axes {
+  tag: "CRSB"
+  min_value: -100.0
+  max_value: 100.0
+}
+axes {
+  tag: "wdth"
+  min_value: 75.0
+  max_value: 125.0
+}
+axes {
+  tag: "wght"
+  min_value: 300.0
+  max_value: 700.0
+}
+source {
+  repository_url: "https://github.com/finniansturdy/estrada"
+  config_yaml: "config.yaml"
+}
+stroke: "SANS_SERIF"
+classifications: "DISPLAY"
+primary_script: "Latn"

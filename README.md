@@ -45,8 +45,13 @@ The source has 27 masters (3 weights × 3 crossbar positions × 3 widths) and th
 
 - `Estrada.glyphs`: the editable source (Glyphs 4). Make all changes here.
 - `fonts/otf`: Light, Regular and Bold
-- `fonts/variable`: the variable TTF
+- `fonts/variable`: the variable TTF, named `Estrada[CRSB,wdth,wght].ttf` as Google Fonts requires
 - `fonts/web`: WOFF2 conversions
+
+- `scripts/postprocess_vf.py`: run on the variable TTF after every export (see below)
+- `googlefonts/`: `METADATA.pb`, description and article for a Google Fonts submission
+- `config.yaml`: `gftools-builder` config (not usable until glyphsLib reads Glyphs 4 files)
+- `OFL.txt`, `AUTHORS.txt`, `CONTRIBUTORS.txt`: licence and credits
 
 The files in `fonts/` are exports. Re-export them after changing the source.
 
@@ -54,11 +59,24 @@ The files in `fonts/` are exports. Re-export them after changing the source.
 
 1. `git pull`
 2. Open `Estrada.glyphs`, edit and save.
-3. Export into `fonts/`.
+3. Export into `fonts/`, then run `python3 scripts/postprocess_vf.py "fonts/variable/Estrada[CRSB,wdth,wght].ttf" "fonts/variable/Estrada[CRSB,wdth,wght].ttf"`. It flattens nested components and adds HVAR, `gasp`, the Google Fonts instances, names and `meta` table, and needs `pip install gftools`. Then re-save the WOFF2.
 4. Commit and push.
 
 Avoid editing the source on two branches or machines at once, as merge conflicts in a font file are hard to resolve.
 
 ## Licence
 
-Estrada is licensed under the [SIL Open Font License 1.1](OFL.txt). You can use, modify and redistribute it freely, including commercially, but you can't sell the font files on their own.
+Estrada is free and open source, licensed under the [SIL Open Font License, Version 1.1](OFL.txt). Copyright 2026 The Estrada Project Authors, designed by Finnian Sturdy. Project site: <https://estrada.finniansturdy.com>.
+
+In short, you can:
+
+- use Estrada for anything, including commercial work, print, web, apps and logos
+- embed it in documents and software
+- study it, change it and share your changes, as long as modified versions are also released under the OFL
+
+You can't:
+
+- sell the font files on their own
+- use the reserved name "Estrada" for a modified version, if a Reserved Font Name is declared
+
+The full text is in [OFL.txt](OFL.txt); the official FAQ is at <https://openfontlicense.org>. This summary is not legal advice.

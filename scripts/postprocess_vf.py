@@ -1,0 +1,177 @@
+#!/usr/bin/env python3
+"""Make the exported variable TTF meet the Google Fonts spec.
+
+Usage: python3 scripts/postprocess_vf.py <input.ttf> <output.ttf>
+
+Fixes applied (none of them change the drawing):
+  * flatten nested components (gvar deltas merged)
+  * HVAR, gasp, smart-dropout prep
+  * name table: PostScript/full names, no typographic names, designer/URLs
+  * fvar instances: Light..Bold at CRSB 0, wdth 100, in weight order
+  * meta table script tags
+Re-run after every export from Glyphs.
+"""
+import sys
+from collections import OrderedDict
+from fontTools.ttLib import TTFont, newTable
+from fontTools.ttLib.tables._f_v_a_r import NamedInstance
+from fontTools.varLib.hvar import add_HVAR
+from gftools.fix import fix_unhinted_font
+
+FAMILY = "Estrada"
+COPYRIGHT = "Copyright 2026 The Estrada Project Authors (https://estrada.finniansturdy.com)"
+URL = "https://estrada.finniansturdy.com"
+DESIGNER = "Finnian Sturdy"
+INSTANCES = [("Light", 300), ("Regular", 400), ("Medium", 500),
+             ("SemiBold", 600), ("Bold", 700)]
+
+
+def flatten_components(font):
+    glyf, gvar = font["glyf"], font["gvar"]
+    done = set()
+
+    def is_comp(n):
+        return glyf[n].isComposite()
+
+    def flatten(name):
+        if name in done:
+            return
+        g = glyf[name]
+        if not g.isComposite():
+            done.add(name)
+            return
+        for c in g.components:
+            flatten(c.glyphName)
+        if not any(is_comp(c.glyphName) for c in g.components):
+            done.add(name)
+            return
+        # tuples of this glyph, keyed by region
+        def key(axes):
+            return tuple(sorted(axes.items()))
+        n_old = len(g.components)
+        tuples = OrderedDict()
+        for tv in gvar.variations.get(name, []):
+            coords = list(tv.coordinates)
+            tuples[key(tv.axes)] = (dict(tv.axes), [
+                (0, 0) if p is None else tuple(p) for p in coords])
+        # build the new component list and index map
+        new_comps, mapping = [], []   # mapping[i] = list of new indices
+        extra = []                    # (child name, child comp idx, new idx, parent comp idx)
+        for i, c in enumerate(g.components):
+            child = glyf[c.glyphName]
+            if child.isComposite():
+                idxs = []
+                for j, d in enumerate(child.components):
+                    assert not (hasattr(c, "transform") or hasattr(d, "transform")), "transform"
+                    assert not (hasattr(c, "firstPt") or hasattr(d, "firstPt")), "point matching"
+                    d2 = type(d)()
+                    d2.__dict__.update(d.__dict__)
+                    d2.x, d2.y = c.x + d.x, c.y + d.y
+                    d2.flags = d.flags & ~0x0200
+                    if c.flags & 0x0200 and j == 0:
+                        d2.flags |= 0x0200
+                    idxs.append(len(new_comps))
+                    extra.append((c.glyphName, j, len(new_comps)))
+                    new_comps.append(d2)
+                mapping.append(idxs)
+            else:
+                mapping.append([len(new_comps)])
+                new_comps.append(c)
+        n_new = len(new_comps)
+        new_tuples = OrderedDict()
+        def add(k, axes, idx, dx, dy):
+            if k not in new_tuples:
+                new_tuples[k] = (axes, [[0, 0] for _ in range(n_new + 4)])
+            new_tuples[k][1][idx][0] += dx
+            new_tuples[k][1][idx][1] += dy
+        # parent's own deltas, copied to every expansion
+        for k, (axes, coords) in tuples.items():
+            for i in range(n_old):
+                for ni in mapping[i]:
+                    add(k, axes, ni, *coords[i])
+            for p in range(4):
+                add(k, axes, n_new + p, *coords[n_old + p])
+        # child's deltas
+        for cname, j, ni in extra:
+            for tv in gvar.variations.get(cname, []):
+                k = key(tv.axes)
+                p = tv.coordinates[j]
+                if p is not None:
+                    add(k, dict(tv.axes), ni, *p)
+        # write back
+        from fontTools.ttLib.tables.TupleVariation import TupleVariation
+        out = []
+        for k, (axes, coords) in new_tuples.items():
+            if any(x or y for x, y in coords):
+                out.append(TupleVariation(axes, [tuple(p) for p in coords]))
+        g.components = new_comps
+        g.numberOfContours = -1
+        if out:
+            gvar.variations[name] = out
+        else:
+            gvar.variations.pop(name, None)
+        done.add(name)
+
+    for n in font.getGlyphOrder():
+        flatten(n)
+
+
+def fix_names(font):
+    name = font["name"]
+    for nid in (16, 17, 21, 22, 25):
+        name.removeNames(nameID=nid)
+    def setn(nid, s):
+        name.removeNames(nameID=nid)
+        for p, e, l in ((3, 1, 0x409), (1, 0, 0)):
+            name.setName(s, nid, p, e, l)
+    setn(0, COPYRIGHT)
+    setn(4, f"{FAMILY} Regular")
+    setn(6, f"{FAMILY}-Regular")
+    setn(9, DESIGNER)
+    setn(11, URL)
+    setn(12, URL)
+    setn(13, "This Font Software is licensed under the SIL Open Font License, "
+             "Version 1.1. This license is available with a FAQ at: https://openfontlicense.org")
+    setn(14, "https://openfontlicense.org")
+    # unique id, e.g. 1.000;STUR;Estrada-Regular
+    ver = name.getDebugName(5) or "Version 1.000"
+    setn(3, f"{ver.replace('Version ', '').split(';')[0]};STUR;{FAMILY}-Regular")
+
+
+def fix_instances(font):
+    fvar, name = font["fvar"], font["name"]
+    axes = {a.axisTag: a for a in fvar.axes}
+    fvar.instances = []
+    for style, w in INSTANCES:
+        nid = None
+        for rec in name.names:
+            if rec.nameID > 255 and rec.toUnicode() == style:
+                nid = rec.nameID
+                break
+        if nid is None:
+            nid = name.addName(style)
+        inst = NamedInstance()
+        inst.subfamilyNameID = nid
+        inst.coordinates = {"wght": float(w), "CRSB": axes["CRSB"].defaultValue,
+                            "wdth": axes["wdth"].defaultValue}
+        inst.postscriptNameID = 0xFFFF
+        fvar.instances.append(inst)
+
+
+def main(src, dst):
+    font = TTFont(src)
+    flatten_components(font)
+    fix_names(font)
+    fix_instances(font)
+    if "HVAR" not in font:
+        add_HVAR(font)
+    fix_unhinted_font(font)           # gasp + smart dropout prep
+    m = newTable("meta")
+    m.data = {"dlng": "Latn", "slng": "Latn"}
+    font["meta"] = m
+    font.save(dst)
+    print("wrote", dst)
+
+
+if __name__ == "__main__":
+    main(*sys.argv[1:3])
