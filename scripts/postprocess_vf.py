@@ -5,7 +5,7 @@ Usage: python3 scripts/postprocess_vf.py <input.ttf> <output.ttf>
 
 Fixes applied (none of them change the drawing):
   * flatten nested components (gvar deltas merged)
-  * HVAR, gasp, smart-dropout prep
+  * HVAR, identity avar, gasp, smart-dropout prep
   * name table: PostScript/full names, no typographic names, designer/URLs
   * fvar instances: Light..Bold at CRSB 0, wdth 100, in weight order
   * meta table script tags
@@ -165,6 +165,11 @@ def main(src, dst):
     fix_instances(font)
     if "HVAR" not in font:
         add_HVAR(font)
+    if "avar" not in font:
+        avar = newTable("avar")
+        avar.segments = {a.axisTag: {-1.0: -1.0, 0.0: 0.0, 1.0: 1.0}
+                         for a in font["fvar"].axes}
+        font["avar"] = avar
     fix_unhinted_font(font)           # gasp + smart dropout prep
     m = newTable("meta")
     m.data = {"dlng": "Latn", "slng": "Latn"}
