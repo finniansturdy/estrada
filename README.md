@@ -1,5 +1,7 @@
 # Estrada
 
+![Estrada](documentation/estrada-tile.png)
+
 An all-capitals display typeface drawn from a Portuguese tiled road sign. *Estrada* means "road".
 
 ## Axes
