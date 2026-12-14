@@ -4,7 +4,7 @@
 
 An all-capitals display typeface drawn from a Portuguese tiled road sign. *Estrada* means "road".
 
-**Specimen and download: <https://estrada.finniansturdy.com>**
+**Specimen and download: <https://estradafont.com>**
 
 ![The Estrada specimen: three Portuguese places with their distances, set like a tiled road sign](documentation/specimen-hero.jpg)
 
@@ -153,7 +153,7 @@ Avoid editing the source on two branches or machines at once, as merge conflicts
 
 ## Licence
 
-Estrada is free and open source, licensed under the [SIL Open Font License, Version 1.1](OFL.txt). Copyright 2026 The Estrada Project Authors, designed by Finnian Sturdy. Project site: <https://estrada.finniansturdy.com>.
+Estrada is free and open source, licensed under the [SIL Open Font License, Version 1.1](OFL.txt). Copyright 2026 The Estrada Project Authors, designed by Finnian Sturdy. Project site: <https://estradafont.com>.
 
 In short, you can:
 

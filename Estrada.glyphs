@@ -290155,7 +290155,7 @@ key = copyrights;
 values = (
 {
 language = dflt;
-value = "Copyright 2026 The Estrada Project Authors (https://estrada.finniansturdy.com)";
+value = "Copyright 2026 The Estrada Project Authors (https://estradafont.com)";
 },
 );
 },
@@ -290170,7 +290170,7 @@ value = "Finnian Sturdy";
 },
 {
 key = designerURL;
-value = "https://estrada.finniansturdy.com";
+value = "https://estradafont.com";
 },
 {
 key = familyNames;
@@ -290196,7 +290196,7 @@ value = "https://openfontlicense.org";
 },
 {
 key = manufacturerURL;
-value = "https://estrada.finniansturdy.com";
+value = "https://estradafont.com";
 },
 );
 unitsPerEm = 1000;
