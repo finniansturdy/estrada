@@ -6,7 +6,8 @@ Usage: python3 scripts/postprocess_vf.py <input.ttf> <output.ttf>
 Fixes applied (none of them change the drawing):
   * flatten nested components (gvar deltas merged)
   * HVAR, identity avar, gasp, smart-dropout prep
-  * name table: PostScript/full names, no typographic names, designer/URLs
+  * name table: PostScript/full names, no typographic names, designer/URLs, no Mac records
+  * STAT: an axis value for every fvar instance weight
   * fvar instances: Light..Bold at CRSB 0, wdth 100, in weight order
   * meta table script tags
 Re-run after every export from Glyphs.
@@ -122,8 +123,7 @@ def fix_names(font):
         name.removeNames(nameID=nid)
     def setn(nid, s):
         name.removeNames(nameID=nid)
-        for p, e, l in ((3, 1, 0x409), (1, 0, 0)):
-            name.setName(s, nid, p, e, l)
+        name.setName(s, nid, 3, 1, 0x409)
     setn(0, COPYRIGHT)
     setn(4, f"{FAMILY} Regular")
     setn(6, f"{FAMILY}-Regular")
@@ -149,7 +149,7 @@ def fix_instances(font):
                 nid = rec.nameID
                 break
         if nid is None:
-            nid = name.addName(style)
+            nid = name.addName(style, platforms=((3, 1, 0x409),))
         inst = NamedInstance()
         inst.subfamilyNameID = nid
         inst.coordinates = {"wght": float(w), "CRSB": axes["CRSB"].defaultValue,
@@ -158,11 +158,41 @@ def fix_instances(font):
         fvar.instances.append(inst)
 
 
+def fix_stat(font):
+    """Every fvar instance weight needs a STAT axis value (Medium, SemiBold were missing)."""
+    from fontTools.ttLib.tables import otTables as ot
+    stat, name = font["STAT"].table, font["name"]
+    axis_index = {a.AxisTag: i for i, a in enumerate(stat.DesignAxisRecord.Axis)}
+    values = stat.AxisValueArray.AxisValue
+    have = {(v.AxisIndex, v.Value) for v in values
+            if v.Format in (1, 3) and hasattr(v, "Value")}
+    for style, w in INSTANCES:
+        if (axis_index["wght"], float(w)) in have:
+            continue
+        v = ot.AxisValue()
+        v.Format = 1
+        v.AxisIndex = axis_index["wght"]
+        v.Flags = 0
+        v.Value = float(w)
+        v.ValueNameID = name.addName(style, platforms=((3, 1, 0x409),))
+        values.append(v)
+    values.sort(key=lambda v: (v.AxisIndex, getattr(v, "Value", 0)))
+    stat.AxisValueCount = len(values)
+
+
+def drop_mac_names(font):
+    """Platform 1 (Mac) name records are obsolete; Google Fonts rejects them."""
+    name = font["name"]
+    name.names = [n for n in name.names if n.platformID != 1]
+
+
 def main(src, dst):
     font = TTFont(src)
     flatten_components(font)
     fix_names(font)
     fix_instances(font)
+    fix_stat(font)
+    drop_mac_names(font)
     if "HVAR" not in font:
         add_HVAR(font)
     if "avar" not in font:
