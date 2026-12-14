@@ -65,15 +65,6 @@ Width changes only the straight-sided capitals (E F H L N T Z), `?` and the arro
 }
 ```
 
-## Files
-
-- `Estrada.glyphs`: editable source (Glyphs 4)
-- `fonts/variable`: variable TTF
-- `fonts/otf`: Light, Regular, Bold
-- `fonts/web`: WOFF2
-- `scripts/postprocess_vf.py`: run on the variable TTF after each export (needs `pip install gftools`)
-- `googlefonts/`: Google Fonts submission files
-
 ## Licence
 
 [SIL Open Font License 1.1](OFL.txt). Copyright 2026 The Estrada Project Authors.
