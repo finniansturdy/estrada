@@ -6,6 +6,8 @@ An all-capitals display typeface drawn from a Portuguese tiled road sign. *Estra
 
 **Specimen and download: <https://estradafont.com>**
 
+Font files are also in this repo: [variable TTF](fonts/variable), [static OTFs](fonts/otf) and [WOFF2](fonts/web). Lowercase letters map to the capitals, so type in any case.
+
 ![The Estrada specimen: three Portuguese places with their distances, set like a tiled road sign](documentation/specimen-hero.jpg)
 
 ## About
