@@ -14,7 +14,7 @@ Proposed for **Estrada** (https://github.com/finniansturdy/estrada), an all-capi
 | Fallback | `Default` = 0 |
 | `fallback_only` | false |
 
-Description: *Moves the crossbars of letters such as A, E, F, H and R, and the bar or waist of figures such as 3, 4 and 8. Negative values lower them and positive values raise them, without changing the glyph's overall height or width.*
+Description: *Moves the crossbars of letters such as A, E, F, H and R, and the bar or waist of figures 4 and 8. Negative values lower them and positive values raise them, without changing the glyph's overall height or width.*
 
 ## Check against the registry (protocol step 1)
 
@@ -22,7 +22,7 @@ No registered axis covers this. `wght`, `wdth`, `GRAD`, `ROND`, `SHRP`, `XTRA`, 
 
 ## Behaviour
 
-In Estrada's default master the bar of H sits at y = 350 (cap height 700). At `CRSB` −100 it sits at 210 and at +100 it sits at 460. Letters with crossbars and the figures 3, 4 and 8 move together.
+In Estrada's default master the bar of H sits at y = 350 (cap height 700). At `CRSB` −100 it sits at 210 and at +100 it sits at 460. Letters with crossbars (A B E F G H K M N P R W Y) and the figures 4 and 8 move together.
 
 ## Illustration
 

@@ -12,6 +12,6 @@ fallback {
 fallback_only: false
 description:
   "Moves the crossbars of letters such as A, E, F, H and R, and the bar or"
-  " waist of figures such as 3, 4 and 8. Negative values lower them and"
+  " waist of figures 4 and 8. Negative values lower them and"
   " positive values raise them, without changing the glyph's overall"
   " height or width."
