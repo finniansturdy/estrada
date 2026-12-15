@@ -11,7 +11,7 @@ Specimen and download: <https://estradafont.com>
 | Design | Finnian Sturdy |
 | Style | Capitals only, display |
 | Axes | Weight 300–700, Crossbar (`CRSB`) −100–100, Width 75–125 |
-| Glyphs | 465 |
+| Glyphs | 467 |
 | Languages | Latin, Western European |
 | Version | 1.000 |
 | Licence | SIL Open Font License 1.1 |
