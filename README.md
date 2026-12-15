@@ -65,6 +65,13 @@ Width changes only the straight-sided capitals (E F H L N T Z), `?` and the arro
 }
 ```
 
+## Building
+
+The source is `Estrada.glyphs`, saved from Glyphs 4. `gftools-builder` can't read Glyphs 4 files yet (glyphsLib 6.17 fails on them), so `config.yaml` is kept for when it can and the font is built by hand:
+
+1. Export the variable font from Glyphs 4 (TTF, no overlap removal, production names).
+2. Run `python3 scripts/postprocess_vf.py <input.ttf> <output.ttf>`. It needs `fonttools` and `gftools`, and it makes the font meet the Google Fonts spec without changing the drawing.
+
 ## Licence
 
 [SIL Open Font License 1.1](OFL.txt). Copyright 2026 The Estrada Project Authors.
