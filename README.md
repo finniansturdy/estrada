@@ -10,7 +10,7 @@ Specimen and download: <https://estradafont.com>
 |---|---|
 | Design | Finnian Sturdy |
 | Style | Capitals only, display |
-| Axes | Weight 300–700, Waist (`CRSB`) −100–100, Width 75–125 |
+| Axes | Weight 300–700, Crossbar (`CRSB`) −100–100, Width 75–125 |
 | Glyphs | 465 |
 | Languages | Latin, Western European |
 | Version | 1.000 |
@@ -25,6 +25,8 @@ Lowercase letters map to the capitals.
 | Weight | `wght` | 300–700 | 400 |
 | Crossbar (waist) | `CRSB` | −100–100 | 0 |
 | Width | `wdth` | 75–125 | 100 |
+
+Crossbar raises (positive) or lowers (negative) the crossbars of A B E F G H K M N P R W Y and the bar or waist of 4 and 8. The default 3 does not move; the round-top 3 (`ss12`) does.
 
 Width changes only the straight-sided capitals (E F H L N T Z), `?` and the arrows. Round letters and K keep the same width.
 
