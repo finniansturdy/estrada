@@ -1,0 +1,17 @@
+# CRSB proposed for Estrada: https://github.com/finniansturdy/estrada
+tag: "CRSB"
+display_name: "Crossbar"
+min_value: -100
+default_value: 0
+max_value: 100
+precision: 0
+fallback {
+  name: "Default"
+  value: 0
+}
+fallback_only: false
+description:
+  "Moves the crossbars of letters such as A, E, F, H and R, and the bar or"
+  " waist of figures 4 and 8. Negative values lower them and"
+  " positive values raise them, without changing the glyph's overall"
+  " height or width."
