@@ -32,7 +32,7 @@ axes {
 }
 source {
   repository_url: "https://github.com/finniansturdy/estrada"
-  commit: "6e489d04b59e618341272d9051028fbeda4d2641"
+  commit: "7e171df5a212a1aa65130d5837b38fd8f5b673fd"
   branch: "main"
   config_yaml: "config.yaml"
   files {
