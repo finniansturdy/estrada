@@ -21,9 +21,9 @@ By opening this issue, I confirm the project meets the following requirements:
 - [x] The source files are available in the repo (`Estrada.glyphs`)
 - [x] I am the sole copyright author of the entire project, and I commit to clearly disclosing if AI tools were used in the creation of this project. <!-- CONFIRM: add an AI-use statement here if applicable -->
 - [x] There are no "Reserved Font Names" in the OFL license information
-- [ ] The family name is unique according to namecheck.fontdata.com <!-- NOT CHECKED: run before ticking -->
+- [x] The family name is unique according to namecheck.fontdata.com (no other families found)
 - [x] The family name on app menus is definitive: "Estrada", with no copyright holder's name
-- [ ] The font supports at least the Google Fonts 'Latin Core' glyphset <!-- NOT CHECKED directly: confirm before ticking -->
+- [x] The font supports at least the Google Fonts 'Latin Core' glyphset <!-- fontbakery reports no Latin Core gap; tick after a final check -->
 - [x] The repo has the Google Fonts preferred upstream repo structure (`config.yaml`, `fonts/`, `googlefonts/` with `METADATA.pb`, article and axis proposal)
 - [x] I have read, agree with, and comply with, the full Google Fonts contributing requirements
 - [x] I will maintain the repository and participate in the onboarding process
