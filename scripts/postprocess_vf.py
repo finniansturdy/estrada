@@ -7,7 +7,8 @@ Fixes applied (none of them change the drawing):
   * flatten nested components (gvar deltas merged)
   * HVAR, identity avar, gasp, smart-dropout prep
   * name table: PostScript/full names, no typographic names, designer/URLs, no Mac records
-  * STAT: an axis value for every fvar instance weight
+  * STAT: an axis value for every fvar instance weight, plus wdth 75/87.5/112.5/125
+  * fvar instances: PostScript names (Estrada-Light etc.)
   * fvar instances: Light..Bold at CRSB 0, wdth 100, in weight order
   * meta table script tags
 Re-run after every export from Glyphs.
@@ -25,6 +26,9 @@ URL = "https://estradafont.com"
 DESIGNER = "Finnian Sturdy"
 INSTANCES = [("Light", 300), ("Regular", 400), ("Medium", 500),
              ("SemiBold", 600), ("Bold", 700)]
+# STAT wdth values required by Google Fonts for the 75-125 range
+WIDTHS = [("Condensed", 75.0), ("SemiCondensed", 87.5),
+          ("SemiExpanded", 112.5), ("Expanded", 125.0)]
 
 
 def flatten_components(font):
@@ -138,6 +142,13 @@ def fix_names(font):
     setn(3, f"{ver.replace('Version ', '').split(';')[0]};STUR;{FAMILY}-Regular")
 
 
+def ps_name_id(name, ps):
+    for rec in name.names:
+        if rec.nameID > 255 and rec.platformID == 3 and rec.toUnicode() == ps:
+            return rec.nameID
+    return name.addName(ps, platforms=((3, 1, 0x409),))
+
+
 def fix_instances(font):
     fvar, name = font["fvar"], font["name"]
     axes = {a.axisTag: a for a in fvar.axes}
@@ -154,12 +165,12 @@ def fix_instances(font):
         inst.subfamilyNameID = nid
         inst.coordinates = {"wght": float(w), "CRSB": axes["CRSB"].defaultValue,
                             "wdth": axes["wdth"].defaultValue}
-        inst.postscriptNameID = 0xFFFF
+        inst.postscriptNameID = ps_name_id(name, f"{FAMILY}-{style}")
         fvar.instances.append(inst)
 
 
 def fix_stat(font):
-    """Every fvar instance weight needs a STAT axis value (Medium, SemiBold were missing)."""
+    """Every fvar instance weight needs a STAT axis value; wdth needs the GF compulsory values."""
     from fontTools.ttLib.tables import otTables as ot
     stat, name = font["STAT"].table, font["name"]
     axis_index = {a.AxisTag: i for i, a in enumerate(stat.DesignAxisRecord.Axis)}
@@ -175,6 +186,17 @@ def fix_stat(font):
         v.Flags = 0
         v.Value = float(w)
         v.ValueNameID = name.addName(style, platforms=((3, 1, 0x409),))
+        values.append(v)
+    values.sort(key=lambda v: (v.AxisIndex, getattr(v, "Value", 0)))
+    for label, wd in WIDTHS:
+        if (axis_index["wdth"], wd) in have:
+            continue
+        v = ot.AxisValue()
+        v.Format = 1
+        v.AxisIndex = axis_index["wdth"]
+        v.Flags = 0
+        v.Value = wd
+        v.ValueNameID = name.addName(label, platforms=((3, 1, 0x409),))
         values.append(v)
     values.sort(key=lambda v: (v.AxisIndex, getattr(v, "Value", 0)))
     stat.AxisValueCount = len(values)
