@@ -1,0 +1,16 @@
+tag: "CRSB"
+display_name: "Crossbar"
+min_value: -100
+max_value: 100
+default_value: 0
+precision: 0
+fallback {
+  name: "Default"
+  value: 0
+}
+fallback_only: false
+description:
+  "Move the crossbars of the letters up or down, along with the bar or"
+  " waist of figures such as 3, 4 and 8. Negative values lower the crossbars"
+  " and positive values raise them. The letters keep their width, so line"
+  " breaks and page layout do not change."
