@@ -32,7 +32,28 @@ axes {
 }
 source {
   repository_url: "https://github.com/finniansturdy/estrada"
+  branch: "main"
   config_yaml: "config.yaml"
+  files {
+    source_file: "OFL.txt"
+    dest_file: "OFL.txt"
+  }
+  files {
+    source_file: "fonts/variable/Estrada[CRSB,wdth,wght].ttf"
+    dest_file: "Estrada[CRSB,wdth,wght].ttf"
+  }
+  files {
+    source_file: "googlefonts/article/ARTICLE.en_us.html"
+    dest_file: "article/ARTICLE.en_us.html"
+  }
+  files {
+    source_file: "googlefonts/article/specimen-hero.jpg"
+    dest_file: "article/specimen-hero.jpg"
+  }
+  files {
+    source_file: "googlefonts/article/specimen-weights.jpg"
+    dest_file: "article/specimen-weights.jpg"
+  }
 }
 stroke: "SANS_SERIF"
 classifications: "DISPLAY"

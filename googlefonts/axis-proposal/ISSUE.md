@@ -1,5 +1,7 @@
 # Axis Proposal: CRSB (Crossbar)
 
+Axis Registry issue: https://github.com/googlefonts/axisregistry/issues/225
+
 Proposed for **Estrada** (https://github.com/finniansturdy/estrada), an all-capitals display family being onboarded to Google Fonts.
 
 ## Axis
