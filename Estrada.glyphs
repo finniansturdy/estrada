@@ -293027,7 +293027,7 @@ key = copyrights;
 values = (
 {
 language = dflt;
-value = "Copyright 2026 The Estrada Project Authors (https://estradafont.com)";
+value = "Copyright 2026 The Estrada Project Authors (https://github.com/finniansturdy/estrada)";
 },
 );
 },

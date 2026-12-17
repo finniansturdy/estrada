@@ -10,7 +10,7 @@ fonts {
   filename: "Estrada[CRSB,wdth,wght].ttf"
   post_script_name: "Estrada-Regular"
   full_name: "Estrada Regular"
-  copyright: "Copyright 2026 The Estrada Project Authors (https://estradafont.com)"
+  copyright: "Copyright 2026 The Estrada Project Authors (https://github.com/finniansturdy/estrada)"
 }
 subsets: "latin"
 subsets: "latin-ext"
