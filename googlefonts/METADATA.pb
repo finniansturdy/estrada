@@ -10,7 +10,7 @@ fonts {
   filename: "Estrada[CRSB,wdth,wght].ttf"
   post_script_name: "Estrada-Regular"
   full_name: "Estrada Regular"
-  copyright: "Copyright 2026 The Estrada Project Authors (https://estradafont.com)"
+  copyright: "Copyright 2026 The Estrada Project Authors (https://github.com/finniansturdy/estrada)"
 }
 subsets: "latin"
 subsets: "latin-ext"
@@ -32,7 +32,29 @@ axes {
 }
 source {
   repository_url: "https://github.com/finniansturdy/estrada"
+  commit: "7e171df5a212a1aa65130d5837b38fd8f5b673fd"
+  branch: "main"
   config_yaml: "config.yaml"
+  files {
+    source_file: "OFL.txt"
+    dest_file: "OFL.txt"
+  }
+  files {
+    source_file: "fonts/variable/Estrada[CRSB,wdth,wght].ttf"
+    dest_file: "Estrada[CRSB,wdth,wght].ttf"
+  }
+  files {
+    source_file: "googlefonts/article/ARTICLE.en_us.html"
+    dest_file: "article/ARTICLE.en_us.html"
+  }
+  files {
+    source_file: "googlefonts/article/specimen-hero.jpg"
+    dest_file: "article/specimen-hero.jpg"
+  }
+  files {
+    source_file: "googlefonts/article/specimen-weights.jpg"
+    dest_file: "article/specimen-weights.jpg"
+  }
 }
 stroke: "SANS_SERIF"
 classifications: "DISPLAY"

@@ -21,7 +21,7 @@ from fontTools.varLib.hvar import add_HVAR
 from gftools.fix import fix_unhinted_font
 
 FAMILY = "Estrada"
-COPYRIGHT = "Copyright 2026 The Estrada Project Authors (https://estradafont.com)"
+COPYRIGHT = "Copyright 2026 The Estrada Project Authors (https://github.com/finniansturdy/estrada)"
 URL = "https://estradafont.com"
 DESIGNER = "Finnian Sturdy"
 INSTANCES = [("Light", 300), ("Regular", 400), ("Medium", 500),
